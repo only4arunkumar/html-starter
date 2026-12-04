@@ -100,6 +100,18 @@
       background: var(--sage);
     }
 
+    /* Bottom ad slot: #ad-slot1 has no size of its own — it takes the size of whatever renders in it */
+    .ad-slot-wrap {
+      padding: 0 20px clamp(32px, 6vw, 64px);
+      text-align: center;
+      overflow-x: auto;   /* an ad wider than the screen scrolls instead of widening the page */
+    }
+    #ad-slot1 {
+      display: inline-block;
+      vertical-align: top;
+      text-align: left;
+    }
+
     footer {
       border-top: 1px solid var(--line);
       padding: 22px 20px;
@@ -131,6 +143,11 @@
         src="product.html">
       </iframe>
     </div>
+  </section>
+
+  <!-- Ads of varying sizes are served into #ad-slot1 dynamically -->
+  <section class="ad-slot-wrap">
+    <div id="ad-slot1"></div>
   </section>
 
   <footer>&copy; Tropeaka AA test page</footer>
